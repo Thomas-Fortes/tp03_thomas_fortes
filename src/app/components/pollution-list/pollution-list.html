@@ -1,0 +1,72 @@
+<div class="container">
+  <div class="header">
+    <h1>Liste des Pollutions</h1>
+    <a routerLink="/new" class="btn-new">Nouvelle déclaration</a>
+  </div>
+
+  <div class="filters">
+    <div class="filter-group">
+      <input 
+        type="text" 
+        [(ngModel)]="searchTitre" 
+        (ngModelChange)="applyFilters()"
+        placeholder="Rechercher par titre..."
+      >
+    </div>
+
+    <div class="filter-group">
+      <select [(ngModel)]="searchType" (ngModelChange)="applyFilters()">
+        <option value="">Tous les types</option>
+        <option *ngFor="let type of typesPollution" [value]="type">
+          {{ type }}
+        </option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <input 
+        type="text" 
+        [(ngModel)]="searchLieu" 
+        (ngModelChange)="applyFilters()"
+        placeholder="Rechercher par lieu..."
+      >
+    </div>
+  </div>
+
+  <div class="pollution-grid">
+    <div *ngFor="let pollution of filteredPollutions" class="pollution-card">
+      <div class="card-header">
+        <h3>{{ pollution.titre }}</h3>
+        <span class="badge">{{ pollution.type }}</span>
+      </div>
+
+      <div class="card-body">
+        <p class="description">{{ pollution.description }}</p>
+        
+        <div class="info-row">
+          <span class="label">Date:</span>
+          <span>{{ formatDate(pollution.dateObservation) }}</span>
+        </div>
+
+        <div class="info-row">
+          <span class="label">Lieu:</span>
+          <span>{{ pollution.lieu }}</span>
+        </div>
+
+        <div class="info-row">
+          <span class="label">Coordonnées:</span>
+          <span>{{ pollution.latitude }}, {{ pollution.longitude }}</span>
+        </div>
+      </div>
+
+      <div class="card-actions">
+        <a [routerLink]="['/pollutions', pollution.id]" class="btn-detail">Détails</a>
+        <button (click)="deletePollution(pollution.id)" class="btn-delete">Supprimer</button>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="filteredPollutions.length === 0" class="no-results">
+    <p>Aucune pollution trouvée.</p>
+  </div>
+</div>

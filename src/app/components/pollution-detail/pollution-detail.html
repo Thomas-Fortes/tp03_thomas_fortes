@@ -1,0 +1,56 @@
+<div class="container">
+  <div *ngIf="loading" class="loading">Chargement...</div>
+
+  <div *ngIf="!loading && pollution" class="detail-container">
+    <div class="detail-header">
+      <h1>{{ pollution.titre }}</h1>
+      <span class="badge">{{ pollution.type }}</span>
+    </div>
+
+    <div class="detail-content">
+      <div class="detail-section">
+        <h3>Description</h3>
+        <p class="description">{{ pollution.description }}</p>
+      </div>
+
+      <div class="detail-grid">
+        <div class="detail-item">
+          <span class="label">Date d'observation</span>
+          <span class="value">{{ formatDate(pollution.dateObservation) }}</span>
+        </div>
+
+        <div class="detail-item">
+          <span class="label">Lieu</span>
+          <span class="value">{{ pollution.lieu }}</span>
+        </div>
+
+        <div class="detail-item">
+          <span class="label">Latitude</span>
+          <span class="value">{{ pollution.latitude }}</span>
+        </div>
+
+        <div class="detail-item">
+          <span class="label">Longitude</span>
+          <span class="value">{{ pollution.longitude }}</span>
+        </div>
+      </div>
+
+      <div class="detail-section" *ngIf="pollution.photoUrl">
+        <h3>Photo</h3>
+        <div class="image-container">
+          <img [src]="pollution.photoUrl" [alt]="pollution.titre" />
+        </div>
+      </div>
+    </div>
+
+    <div class="detail-actions">
+      <a routerLink="/pollutions" class="btn-back">Retour à la liste</a>
+      <button (click)="deletePollution()" class="btn-delete">Supprimer</button>
+    </div>
+  </div>
+
+  <div *ngIf="!loading && !pollution" class="error">
+    <p>Pollution non trouvée</p>
+    <a routerLink="/pollutions" class="btn-back">Retour à la liste</a>
+  </div>
+</div>
